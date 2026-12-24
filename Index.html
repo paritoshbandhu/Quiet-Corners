@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#EAE6DF" />
+  <meta name="description" content="Unplug with best of Delhi's Parks & Libraries" />
+  <title>Quiet Corners — Delhi Parks &amp; Libraries</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #EAE6DF;
+      --surface: #FAF8F5;
+      --surface-soft: #F3EFEA;
+      --ink: #1F2421;
+      --muted: #5C6660;
+      --sage: #3A5A40;
+      --sage-light: #E9F0EA;
+      --amber: #8C5A2B;
+      --amber-light: #F7EFE6;
+      --border: #DDD6CB;
+      --shadow: 0 2px 10px rgba(31, 36, 33, 0.05);
+      --radius: 14px;
+
+      --qc-sage-bg: #e8f3ec;
+      --qc-sage-text: #275c3a;
+      --qc-sage-fill: #4a8c62;
+      --qc-amber-bg: #fdf3dc;
+      --qc-amber-text: #85580f;
+      --qc-amber-fill: #c98e27;
+      --qc-slate-bg: #f1f5f9;
+      --qc-slate-text: #475569;
+      --qc-slate-fill: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--sage);
+      font-weight: 500;
+    }
+
+    .header-sketch {
+      width: 96px;
+      height: 82px;
+      flex-shrink: 0;
+      transform: scaleX(-1);
+      mix-blend-mode: multiply;
+      opacity: 0.72;
+      color: var(--ink);
+      pointer-events: none;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+
+    .category-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cat-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cat-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .count-badge {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .filter-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 2px 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .filter-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--sage-light);
+      color: var(--sage);
+      border-color: var(--sage);
+      font-weight: 600;
+    }
+
+    .filter-pill.reset-pill {
+      color: var(--amber);
+      border-color: #E2D5C5;
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .venue-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 15px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-motif {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      width: 72px;
+      height: 72px;
+      opacity: 0.11;
+      pointer-events: none;
+      color: var(--sage);
+    }
+
+    .venue-card.library .card-motif {
+      color: var(--amber);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--sage-light);
+      color: var(--sage);
+    }
+
+    .venue-card.library .cat-tag {
+      background: var(--amber-light);
+      color: var(--amber);
+    }
+
+    .locality-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .venue-title {
+      margin: 4px 0 5px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .venue-usp {
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      color: #38403B;
+      padding-right: 48px;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      background: var(--surface-soft);
+      color: #46504A;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .card-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-save, .btn-details {
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .btn-save {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn-save.saved {
+      background: var(--amber-light);
+      color: var(--amber);
+      border-color: #D8BFA3;
+    }
+
+    .btn-details {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+
+    .map-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .delhi-map-box {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      background: #F1EFE9;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      background: var(--sage);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .map-pin.library {
+      background: var(--amber);
+    }
+
+    .map-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .legend-dots span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-right: 12px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .app-footer {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-link-btn {
+      appearance: none;
+      border: none;
+      background: none;
+      padding: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sage);
+      cursor: pointer;
+    }
+
+    .footer-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 30, 27, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 9999;
+      overscroll-behavior: contain;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 540px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .modal-header h2 {
+      margin: 4px 0 0;
+      font-size: 1.22rem;
+      color: var(--ink);
+    }
+
+    .modal-close-x {
+      background: var(--surface-soft);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .prep-box {
+      background: var(--amber-light);
+      border: 1px solid #E5D4C0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .prep-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .prep-cues {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .prep-cue {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid #E2D2BE;
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .qc-audit-card {
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .qc-audit-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      cursor: pointer;
+      list-style: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      user-select: none;
+      gap: 8px;
+      color: var(--ink);
+    }
+
+    .qc-audit-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .qc-summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qc-chevron {
+      font-size: 0.72rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+
+    details.qc-audit-card[open] .qc-chevron {
+      transform: rotate(90deg);
+    }
+
+    .qc-audit-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .qc-tone-sage  { background: var(--qc-sage-bg); color: var(--qc-sage-text); }
+    .qc-tone-amber { background: var(--qc-amber-bg); color: var(--qc-amber-text); }
+    .qc-tone-slate { background: var(--qc-slate-bg); color: var(--qc-slate-text); }
+
+    .qc-audit-body {
+      padding: 4px 12px 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.79rem;
+      background: var(--surface);
+    }
+
+    .qc-metric {
+      margin-top: 9px;
+    }
+
+    .qc-metric-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3px;
+      color: var(--ink);
+      font-size: 0.78rem;
+    }
+
+    .qc-track {
+      height: 5px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .qc-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .qc-fill-sage  { background: var(--qc-sage-fill); }
+    .qc-fill-amber { background: var(--qc-amber-fill); }
+    .qc-fill-slate { background: var(--qc-slate-fill); }
+
+    .qc-audit-meta {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .qc-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .qc-confidence {
+      font-size: 0.7rem;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .qc-link-btn {
+      appearance: none;
+      border: none;
+      background: none;
+      padding: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sage);
+      cursor: pointer;
+    }
+
+    .qc-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .detail-block {
+      margin-bottom: 11px;
+    }
+
+    .detail-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .detail-text {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-maps {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: var(--sage);
+      color: #FFFFFF;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .sources-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .sources-group-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--sage);
+      margin: 12px 0 6px;
+    }
+
+    .sources-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sources-list li a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      background: var(--surface-soft);
+      border-radius: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .sources-list li a span {
+      color: var(--sage);
+      font-size: 0.8rem;
+    }
+
+    .quiet-visit-note {
+      margin: 16px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .modal-body-stack {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rubric-list, .city-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rubric-item, .city-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .rubric-item-head, .city-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.8rem;
+      margin-bottom: 3px;
+    }
+
+    .cite-tag {
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--sage-light);
+      padding: 1px 6px;
+      border-radius: 4px;
+      text-decoration: none;
+      margin-left: 4px;
+    }
+
+    .threshold-row, .disclosure-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .threshold-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .source-links {
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .source-links h3 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .source-links a {
+      color: var(--sage);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .source-links a:hover {
+      text-decoration: underline;
+    }
+
+    .tier-badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .tier-badge.benchmark {
+      background: var(--qc-sage-bg);
+      color: var(--qc-sage-text);
+      border-color: #c6e1d0;
+    }
+
+    .city-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .city-grid strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .disclosure-row {
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .disc-badge {
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .disc-badge.conf-verified {
+      background: var(--qc-sage-bg);
+      color: var(--qc-sage-text);
+      border-color: #c6e1d0;
+    }
+
+    .disc-badge.conf-proxy {
+      background: var(--qc-amber-bg);
+      color: var(--qc-amber-text);
+      border-color: #f0dfb5;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="header-top">
+        <div class="brand">
+          <h1>Quiet Corners</h1>
+          <p class="subtitle">Unplug with best of Delhi's Parks &amp; Libraries</p>
+        </div>
+        <svg class="header-sketch" viewBox="0 0 120 104" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 94c4-22 6-38 3-58-2-10-8-18-16-24" />
+          <path d="M27 42c11-8 24-12 38-11" />
+          <path d="M29 52c14 2 26 9 35 19" />
+          <path d="M23 48c-8-2-14 2-18 8" />
+          <circle cx="48" cy="27" r="2.2" />
+          <circle cx="62" cy="31" r="2.5" />
+          <circle cx="15" cy="21" r="2" />
+          <circle cx="66" cy="69" r="2" />
+          <circle cx="56" cy="84" r="1.8" />
+          <circle cx="38" cy="69" r="3.4" />
+          <path d="M35 73h6l3 14-12 0z" />
+          <path d="M36 76l-6 7 6 4" />
+          <path d="M41 76l7 6-5 5" />
+          <path d="M34 87l-6 7h7" />
+          <path d="M42 87l5 7h-6" />
+          <path d="M12 94h96" opacity="0.55" />
+        </svg>
+      </div>
+      <nav class="top-actions" aria-label="Primary Navigation">
+        <button id="btnList" class="nav-btn active" type="button">List</button>
+        <button id="btnMap" class="nav-btn" type="button">Map</button>
+        <button id="btnSources" class="nav-btn" type="button">Sources</button>
+        <button id="btnGlobalContext" class="nav-btn" type="button">Global Context</button>
+      </nav>
+    </header>
+
+    <div class="category-row">
+      <div class="cat-pills">
+        <button class="cat-pill active" data-cat="all" type="button">All</button>
+        <button class="cat-pill" data-cat="park" type="button">Parks</button>
+        <button class="cat-pill" data-cat="library" type="button">Libraries</button>
+      </div>
+      <span id="venueCount" class="count-badge">26 places</span>
+    </div>
+
+    <div id="filterStrip" class="filter-strip" aria-label="Quick Filters">
+      <button class="filter-pill" data-filter="free" type="button">Free Entry</button>
+      <button class="filter-pill" data-filter="stepfree" type="button">Step-Free &amp; Senior</button>
+      <button class="filter-pill" data-filter="washroom" type="button">Washrooms</button>
+      <button class="filter-pill" data-filter="ownbooks" type="button">Own Books Allowed</button>
+      <button class="filter-pill" data-filter="walking" type="button">Walking Track</button>
+      <button class="filter-pill" data-filter="seasonal" type="button">Seasonal</button>
+      <button class="filter-pill" data-filter="saved" type="button">Saved</button>
+      <button id="btnResetFilters" class="filter-pill reset-pill" type="button">Reset</button>
+    </div>
+
+    <main id="listView" class="cards-grid"></main>
+
+    <section id="mapView" class="map-panel" style="display:none;">
+      <div id="delhiMapBox" class="delhi-map-box">
+        <svg viewBox="0 0 400 360" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M275 0 Q290 120 315 210 T345 360" fill="none" stroke="#CFE0E8" stroke-width="14" />
+          <path d="M95 360 Q145 250 185 180 T240 40" fill="none" stroke="#E2E6DC" stroke-width="18" opacity="0.7" />
+          <circle cx="205" cy="175" r="78" fill="none" stroke="#DFD9CE" stroke-dasharray="4 4" />
+          <text x="205" y="175" text-anchor="middle" fill="#8D9690" font-size="11" font-weight="600">NEW DELHI</text>
+          <text x="315" y="95" text-anchor="middle" fill="#7C9AA8" font-size="10">Yamuna</text>
+        </svg>
+        <div id="mapPinsContainer"></div>
+      </div>
+      <div class="map-legend">
+        <div class="legend-dots">
+          <span><i class="dot" style="background:var(--sage);"></i> Parks &amp; Gardens</span>
+          <span><i class="dot" style="background:var(--amber);"></i> Libraries</span>
+        </div>
+        <span>Tap any pin for details</span>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Quiet Corners &middot; Delhi</span>
+      <span>&middot;</span>
+      <button type="button" class="footer-link-btn" id="openStandardsFooter">About the Standards</button>
+    </footer>
+  </div>
+
+  <!-- Venue Details Pop-Up -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="detailModalCard" class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modalCatTag" class="cat-tag"></span>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button id="modalCloseX" class="modal-close-x" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="prep-box">
+        <div class="prep-title">Visitor Prep &amp; Entry Cues</div>
+        <div id="modalPrepCues" class="prep-cues"></div>
+      </div>
+
+      <div id="modalScorecardMount"></div>
+
+      <div class="detail-block">
+        <div class="detail-label">Highlights</div>
+        <p id="modalUsp" class="detail-text"></p>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">Timings &amp; Entry</div>
+        <p id="modalAccess" class="detail-text"></p>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">Visitor Rules &amp; Amenities</div>
+        <p id="modalRules" class="detail-text"></p>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">Location</div>
+        <p id="modalAddress" class="detail-text"></p>
+      </div>
+
+      <div class="modal-footer">
+        <button id="modalCloseBtn" class="btn-save" type="button">Close</button>
+        <button id="modalSaveBtn" class="btn-save" type="button">Save</button>
+        <a id="modalMapsLink" class="btn-maps" href="#" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Sources Pop-Up -->
+  <div id="sourcesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sourcesTitle">
+    <div id="sourcesModalCard" class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="cat-tag">Directory Reference</span>
+          <h2 id="sourcesTitle">Official Sources</h2>
+        </div>
+        <button id="sourcesCloseX" class="modal-close-x" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <p class="sources-note">Please visit the official sites listed below for more information on timings, rules, tickets, and bookings.</p>
+
+      <div class="sources-group-title">Libraries</div>
+      <ul class="sources-list">
+        <li><a href="https://thecoforgepubliclibrary.org/" target="_blank" rel="noopener noreferrer">The Coforge Public Library <span>Visit &#8599;</span></a></li>
+        <li><a href="https://csl.nic.in/" target="_blank" rel="noopener noreferrer">Central Secretariat Library (CSL) <span>Visit &#8599;</span></a></li>
+        <li><a href="https://sahitya-akademi.gov.in/library/L_index.jsp" target="_blank" rel="noopener noreferrer">Sahitya Akademi Library <span>Visit &#8599;</span></a></li>
+        <li><a href="https://www.britishcouncil.in/library/about/new-delhi" target="_blank" rel="noopener noreferrer">British Council Library (New Delhi) <span>Visit &#8599;</span></a></li>
+      </ul>
+
+      <div class="sources-group-title">Parks &amp; Gardens</div>
+      <ul class="sources-list">
+        <li><a href="https://visit.rashtrapatibhavan.gov.in/visit/amrit-udyan/rE" target="_blank" rel="noopener noreferrer">Amrit Udyan (Rashtrapati Bhavan) <span>Visit &#8599;</span></a></li>
+        <li><a href="https://www.sundernursery.org/home.php" target="_blank" rel="noopener noreferrer">Sunder Nursery Heritage Park <span>Visit &#8599;</span></a></li>
+        <li><a href="https://dpgs.delhi.gov.in/" target="_blank" rel="noopener noreferrer">Delhi Parks &amp; Gardens Society (DPGS) <span>Visit &#8599;</span></a></li>
+        <li><a href="https://abwls.eforest.delhi.gov.in/" target="_blank" rel="noopener noreferrer">Asola Bhatti Wildlife Sanctuary <span>Visit &#8599;</span></a></li>
+      </ul>
+
+      <div class="modal-footer">
+        <button id="sourcesCloseBtn" class="btn-save" type="button">Close</button>
+      </div>
+
+      <p id="quietVisitCount" class="quiet-visit-note"></p>
+    </div>
+  </div>
+
+  <!-- Standalone Scoring Rubric & Sources Modal (no Global Context tab) -->
+  <div id="standardsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="standardsModalTitle">
+    <div id="standardsModalCard" class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="cat-tag">Equity &amp; Standards</span>
+          <h2 id="standardsModalTitle">Scoring Rubric &amp; Sources</h2>
+        </div>
+        <button id="standardsCloseX" class="modal-close-x" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-body-stack">
+        <p style="margin:0;">
+          Every park and library is evaluated on the same <strong>five unified criteria</strong> (0–100 points total).
+        </p>
+
+        <div class="rubric-list">
+          <div class="rubric-item">
+            <div class="rubric-item-head">
+              <span>1. Walkable Access <a class="cite-tag" href="https://www.who.int/europe/publications/i/item/9789289052498" target="_blank" rel="noopener noreferrer">WHO</a> <a class="cite-tag" href="https://mohua.gov.in/upload/uploadfiles/files/URDPFI%20Guidelines%20Vol%20I.pdf" target="_blank" rel="noopener noreferrer">URDPFI</a></span>
+              <span>25 pts</span>
+            </div>
+            <div>Safe pedestrian approach within a 400–500 m walk shed from transit or main roads.</div>
+          </div>
+
+          <div class="rubric-item">
+            <div class="rubric-item-head">
+              <span>2. Free &amp; Barrier-Free Entry <a class="cite-tag" href="https://www.ifla.org/public-library-manifesto/" target="_blank" rel="noopener noreferrer">IFLA-UNESCO</a></span>
+              <span>25 pts</span>
+            </div>
+            <div>No mandatory fees or heavy pass barriers; generous daily open hours.</div>
+          </div>
+
+          <div class="rubric-item">
+            <div class="rubric-item-head">
+              <span>3. Local Capacity &amp; Reach <a class="cite-tag" href="https://mohua.gov.in/upload/uploadfiles/files/URDPFI%20Guidelines%20Vol%20I.pdf" target="_blank" rel="noopener noreferrer">URDPFI</a> <a class="cite-tag" href="https://www.ifla.org/public-library-manifesto/" target="_blank" rel="noopener noreferrer">IFLA-UNESCO</a></span>
+              <span>20 pts</span>
+            </div>
+            <div>Ability of the space to comfortably serve its surrounding neighborhood ward without overcrowding.</div>
+          </div>
+
+          <div class="rubric-item">
+            <div class="rubric-item-head">
+              <span>4. Quiet &amp; Usability Quality <a class="cite-tag" href="https://www.who.int/europe/publications/i/item/9789289052498" target="_blank" rel="noopener noreferrer">WHO</a></span>
+              <span>20 pts</span>
+            </div>
+            <div>Low ambient noise, usable seating/shade or desks, lighting, and upkeep.</div>
+          </div>
+
+          <div class="rubric-item">
+            <div class="rubric-item-head">
+              <span>5. Inclusivity &amp; Basic Amenities <a class="cite-tag" href="https://www.who.int/europe/publications/i/item/9789289052498" target="_blank" rel="noopener noreferrer">WHO</a> <a class="cite-tag" href="https://www.ifla.org/public-library-manifesto/" target="_blank" rel="noopener noreferrer">IFLA-UNESCO</a></span>
+              <span>10 pts</span>
+            </div>
+            <div>Clean drinking water, toilets, and safe comfort for seniors, children, and women.</div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-weight:700; color:var(--ink); font-size:0.78rem; margin-bottom:6px;">Compliance Thresholds</div>
+          <div class="threshold-row">
+            <span class="threshold-pill qc-tone-sage">80–100 &middot; Meets Benchmark</span>
+            <span class="threshold-pill qc-tone-amber">55–79 &middot; Partial</span>
+            <span class="threshold-pill qc-tone-slate">0–54 &middot; Equity Gap</span>
+          </div>
+        </div>
+
+        <div class="source-links">
+          <h3>Source Criteria &amp; Reference Links</h3>
+          <a href="https://www.who.int/europe/publications/i/item/9789289052498" target="_blank" rel="noopener noreferrer">&#8599; WHO Europe — Urban Green Space Interventions &amp; Health</a>
+          <a href="https://mohua.gov.in/upload/uploadfiles/files/URDPFI%20Guidelines%20Vol%20I.pdf" target="_blank" rel="noopener noreferrer">&#8599; MoHUA India — URDPFI Guidelines (Vol. I)</a>
+          <a href="https://www.ifla.org/public-library-manifesto/" target="_blank" rel="noopener noreferrer">&#8599; IFLA / UNESCO Public Library Manifesto</a>
+          <a href="https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/indian_standards/isdetails" target="_blank" rel="noopener noreferrer">&#8599; Bureau of Indian Standards (IS 15339 — Public Library Norms)</a>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="standardsCloseBtn" class="btn-save" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standalone Global Context Modal -->
+  <div id="globalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="globalModalTitle">
+    <div id="globalModalCard" class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="cat-tag">Comparative Context</span>
+          <h2 id="globalModalTitle">Global Context</h2>
+        </div>
+        <button id="globalCloseX" class="modal-close-x" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-body-stack">
+        <p style="margin:0;">
+          Density leads with <strong>per-capita access</strong> (crowding &amp; human reach) paired with <strong>area share</strong> as a secondary land-use note. All rows disclose their boundary scope, confidence tier, and vintage.
+        </p>
+        <div id="globalCitiesMount" class="city-list"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="globalCloseBtn" class="btn-save" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VENUES = [
+      {
+        id: "tcpl-vasant-kunj",
+        name: "The Coforge Public Library, New Delhi",
+        category: "library",
+        locality: "Vasant Kunj (110070)",
+        address: "First Floor, Vasant Square Mall, Vasant Kunj, New Delhi 110070",
+        lat: 28.5245, lng: 77.1568,
+        is_seasonal: false,
+        usp_short: "100% screen-free reading sanctuary; 15,000+ books & 4,500 kids titles",
+        usp_section: "Modern 10,000 sq. ft. screen-free reading room with 170 seats, 15,000+ books, 4,500+ children's books, and Braille titles.",
+        access_section: "9:00 AM – 8:00 PM (Open 365 days). Free reading entry; ₹1,000 refundable deposit for borrowing (waived for govt/NGO students & anyone unable to pay).",
+        rules_section: "Strict screen-free & library-books-only policy: no laptops, mobile use, Wi-Fi, or personal books inside.",
+        prep_cues: ["No Laptops or Mobile Use", "Library Books Only (No Own Books)", "No Wi-Fi", "₹1,000 Refundable Deposit to Borrow"],
+        free: true, step_free: true, washroom: true, allow_personal_books: false, has_walking_track: false,
+        badges: ["Free Entry", "Screen-Free", "Open 365 Days"]
+      },
+      {
+        id: "dpl-central-sp-marg",
+        name: "Delhi Public Library – Central Library",
+        category: "library",
+        locality: "Old Delhi / S.P. Marg (110006)",
+        address: "S.P. Mukherjee Marg, Opp. Old Delhi Railway Station, Delhi 110006",
+        lat: 28.6612, lng: 77.2268,
+        is_seasonal: false,
+        usp_short: "Historic 1951 UNESCO project; 1.8M+ books, Braille & audio archive",
+        usp_section: "Asia's first UNESCO-assisted public library (est. 1951) with 1.8M+ books across Hindi, English, Urdu & Punjabi, a large Braille library, and 9,400+ classical audio records.",
+        access_section: "8:30 AM – 7:30 PM. Free general reading; ₹100/yr borrowing membership (₹25 BPL); self-study room ~₹200/mo.",
+        rules_section: "Personal books and study material permitted in designated reading/study halls.",
+        prep_cues: ["Own Books Allowed in Study Halls", "ID Required for Membership", "₹100/yr Borrowing Membership"],
+        free: true, step_free: false, washroom: true, allow_personal_books: true, has_walking_track: false,
+        badges: ["1.8M+ Books", "Braille & Audio", "Own Books Allowed"]
+      },
+      {
+        id: "dpl-sarojini-nagar",
+        name: "Delhi Public Library – South Zonal",
+        category: "library",
+        locality: "Sarojini Nagar (110023)",
+        address: "H-Block, Near Main Market, Sarojini Nagar, New Delhi 110023",
+        lat: 28.5772, lng: 77.1963,
+        is_seasonal: false,
+        usp_short: "South Delhi zonal hub with reading room, lending & kids section",
+        usp_section: "Major South Delhi zonal branch offering general reading rooms, lending library, and a dedicated children's section.",
+        access_section: "Reading: 9:00 AM – 7:00 PM; Lending: 12:30 PM – 7:00 PM. ₹100/yr annual membership.",
+        rules_section: "Own books allowed in study area; photo ID needed for membership registration.",
+        prep_cues: ["Own Books Allowed in Study Area", "Photo ID Needed for Registration", "₹100/yr Annual Membership"],
+        free: false, step_free: false, washroom: true, allow_personal_books: true, has_walking_track: false,
+        badges: ["₹100/yr Membership", "Own Books Allowed", "Kids Section"]
+      },
+      {
+        id: "dpl-karol-bagh",
+        name: "Delhi Public Library – Karol Bagh Zonal",
+        category: "library",
+        locality: "Karol Bagh (110005)",
+        address: "5/56, D.B. Gupta Road, Karol Bagh, New Delhi 110005",
+        lat: 28.6448, lng: 77.1889,
+        is_seasonal: false,
+        usp_short: "Central-west neighborhood branch for quiet reading & borrowing",
+        usp_section: "Zonal public library serving Karol Bagh & Central Delhi with general reading and children's titles.",
+        access_section: "12:30 PM – 7:00 PM. Free reading; ₹100/yr borrowing membership.",
+        rules_section: "Personal study books permitted; standard DPL membership rules apply.",
+        prep_cues: ["Own Books Permitted in Reading Area", "Photo ID for Membership", "₹100/yr Borrowing Membership"],
+        free: true, step_free: false, washroom: true, allow_personal_books: true, has_walking_track: false,
+        badges: ["₹100/yr Membership", "Own Books Allowed", "Quiet Reading"]
+      },
+      {
+        id: "dpl-rk-puram",
+        name: "Delhi Public Library – R.K. Puram Sector 8",
+        category: "library",
+        locality: "R.K. Puram (110022)",
+        address: "Flat 3 & 4, Sector-8 Market, R.K. Puram, New Delhi 110022",
+        lat: 28.5679, lng: 77.1734,
+        is_seasonal: false,
+        usp_short: "Step-free South Delhi branch with market parking nearby",
+        usp_section: "Accessible South Delhi neighborhood library offering reading seating, lending, and children's books.",
+        access_section: "12:30 PM – 7:00 PM. Free reading; ₹100/yr annual membership.",
+        rules_section: "Step-free ground-level access; own books permitted.",
+        prep_cues: ["Step-Free Ground Access", "Own Books Permitted", "₹100/yr Annual Membership"],
+        free: true, step_free: true, washroom: true, allow_personal_books: true, has_walking_track: false,
+        badges: ["Step-Free Access", "Own Books Allowed", "Parking Nearby"]
+      },
+      {
+        id: "dpl-patel-nagar",
+        name: "Delhi Public Library – West Zonal Patel Nagar",
+        category: "library",
+        locality: "East Patel Nagar (110008)",
+        address: "2/7, East Patel Nagar, New Delhi 110008",
+        lat: 28.6442, lng: 77.1705,
+        is_seasonal: false,
+        usp_short: "West zonal reading room and lending library with kids books",
+        usp_section: "West/Central Delhi zonal branch with reading seating, lending collection, and children's books.",
+        access_section: "Reading Room: 10:00 AM – 6:45 PM. Free reading; ₹100/yr membership.",
+        rules_section: "Own books permitted in reading area.",
+        prep_cues: ["Own Books Permitted in Reading Area", "Photo ID for Membership", "₹100/yr Annual Membership"],
+        free: true, step_free: false, washroom: true, allow_personal_books: true, has_walking_track: false,
+        badges: ["₹100/yr Membership", "Own Books Allowed", "Kids Section"]
+      },
+      {
+        id: "csl-shastri-bhavan",
+        name: "Central Secretariat Library (CSL)",
+        category: "library",
+        locality: "Central Secretariat (110001)",
+        address: "G-Wing, Shastri Bhavan, Rajendra Prasad Road, New Delhi 110001",
+        lat: 28.6152, lng: 77.2162,
+        is_seasonal: false,
+        usp_short: "8.5 lakh+ govt reports, gazettes & rare reference holdings (est. 1891)",
+        usp_section: "One of India's oldest government libraries (est. 1891) housing 8.5 lakh+ books, official reports, gazettes, and reference collections in English and Hindi.",
+        access_section: "Mon – Fri: 9:00 AM – 6:30 PM; Sat: 9:00 AM – 5:30 PM (Closed Sun & Gazetted Holidays). Free public consultation entry.",
+        rules_section: "Original Govt Photo ID required at Shastri Bhavan Gate 1 & library security counter; deposit bags at ground-floor cloakroom.",
+        prep_cues: ["Original Govt Photo ID Mandatory", "Deposit Bags at Cloakroom", "Library Collection Only (No Own Books)", "Closed Sun & Gazetted Holidays"],
+        free: true, step_free: true, washroom: true, allow_personal_books: false, has_walking_track: false,
+        badges: ["8.5L+ Docs & Gazettes", "Free Consultation", "Govt ID Required"]
+      },
+      {
+        id: "sahitya-akademi-rabindra-bhavan",
+        name: "Sahitya Akademi Library",
+        category: "library",
+        locality: "Mandi House (110001)",
+        address: "Rabindra Bhavan, 35 Ferozeshah Road, Mandi House, New Delhi 110001",
+        lat: 28.6258, lng: 77.2314,
+        is_seasonal: false,
+        usp_short: "Premier Indian literature hub across 24+ recognized languages",
+        usp_section: "National academy of letters library with vast holdings in Indian literature, literary criticism, and translations across 24+ Indian languages.",
+        access_section: "Mon – Sat: 9:30 AM – 6:00 PM (Closed Sun & Gazetted Holidays). Refundable deposit: ₹1,000 (reference) or ₹2,000 (borrowing); ₹100 for 15-day temporary consultation.",
+        rules_section: "Open to Delhi/NCR residents with ID & address proof (enrollment 10 AM–5 PM); no personal books, bags, or mobile phone usage inside.",
+        prep_cues: ["ID & Delhi/NCR Address Proof", "No Bags or Own Books Inside", "No Mobile Phone Usage Inside", "₹100 15-Day Pass / Refundable Deposit"],
+        free: false, step_free: true, washroom: true, allow_personal_books: false, has_walking_track: false,
+        badges: ["24+ Indian Languages", "Deposit / ₹100 Pass", "Screen & Bag-Free"]
+      },
+      {
+        id: "cult-british-council-kg-marg",
+        name: "British Council Library",
+        category: "library",
+        locality: "Connaught Place / K.G. Marg (110001)",
+        address: "17 Kasturba Gandhi Marg, Connaught Place, New Delhi 110001",
+        lat: 28.6266, lng: 77.2216,
+        is_seasonal: false,
+        usp_short: "British literature, arts, IELTS prep & PressReader digital vault",
+        usp_section: "Curated UK literature, design & arts collection, English/IELTS learning resources, and digital access to PressReader & UK journals.",
+        access_section: "Mon – Sat: 10:00 AM – 6:00 PM (Closed Sun). Annual membership (~₹1,800–₹2,200/yr) or prior visitor booking.",
+        rules_section: "Original Govt Photo ID required; Wi-Fi & laptops allowed; library collection only (no outside textbooks).",
+        prep_cues: ["Original Govt Photo ID Required", "Prior Visitor Booking / Membership", "Laptops & Wi-Fi Allowed", "No Outside Textbooks"],
+        free: false, step_free: true, washroom: true, allow_personal_books: false, has_walking_track: false,
+        badges: ["UK & Digital Vault", "Wi-Fi & Laptops", "Govt ID Required"]
+      },
+      {
+        id: "cult-american-center-kg-marg",
+        name: "The American Center Library",
+        category: "library",
+        locality: "Connaught Place / K.G. Marg (110001)",
+        address: "24 Kasturba Gandhi Marg, Connaught Place, New Delhi 110001",
+        lat: 28.6251, lng: 77.2224,
+        is_seasonal: false,
+        usp_short: "U.S. history, policy, American literature & eLibraryUSA databases",
+        usp_section: "Specializes in U.S. history, international relations, public policy, American literature, and eLibraryUSA databases.",
+        access_section: "Mon – Sat: 10:00 AM – 5:00 PM (Closed Sun). Free reference entry with original Govt Photo ID; ₹400–₹1,200/yr for borrowing.",
+        rules_section: "Diplomatic security screening at gate; personal phones, laptops & bags are not allowed inside.",
+        prep_cues: ["Original Govt Photo ID Mandatory", "No Phones, Laptops or Bags Inside", "Diplomatic Security Screening", "Free Reference Entry"],
+        free: true, step_free: true, washroom: true, allow_personal_books: false, has_walking_track: false,
+        badges: ["U.S. & Policy Hub", "Free w/ Govt ID", "Security Check"]
+      },
+      {
+        id: "cult-max-mueller-kg-marg",
+        name: "Max Mueller Bhavan Library (Goethe-Institut)",
+        category: "library",
+        locality: "Connaught Place / K.G. Marg (110001)",
+        address: "3 Kasturba Gandhi Marg, Connaught Place, New Delhi 110001",
+        lat: 28.6279, lng: 77.2212,
+        is_seasonal: false,
+        usp_short: "German philosophy, European social sciences & translated world lit",
+        usp_section: "Premier center for German philosophy, European social sciences, translated world literature, and cinema/arts media.",
+        access_section: "Mon – Sat: 10:00 AM – 6:00 PM (Closed Sun). Free reading room entry with Govt ID; ~₹600–₹1,000/yr for borrowing.",
+        rules_section: "Original Govt Photo ID required; Wi-Fi, laptops, and personal books permitted.",
+        prep_cues: ["Original Govt Photo ID Required", "Own Books & Laptops Permitted", "Free Reading Room Entry"],
+        free: true, step_free: true, washroom: true, allow_personal_books: true, has_walking_track: false,
+        badges: ["German & World Lit", "Free Reading w/ ID", "Own Books Allowed"]
+      },
+      {
+        id: "inst-pmml-teen-murti",
+        name: "Prime Ministers' Museum & Library (PMML)",
+        category: "library",
+        locality: "Teen Murti Marg (110011)",
+        address: "Teen Murti Bhavan, Teen Murti Marg, New Delhi 110011",
+        lat: 28.6025, lng: 77.1988,
+        is_seasonal: false,
+        usp_short: "Premier archive on modern Indian history, freedom movement & papers",
+        usp_section: "Formerly Nehru Memorial Museum & Library (NMML); renowned for modern Indian history, constitutional studies, private papers, and newspaper microfilms.",
+        access_section: "Mon – Sat: 9:00 AM – 7:00 PM. Free research reader membership for scholars, faculty, students & accredited researchers.",
+        rules_section: "Institutional reader card / recommendation & Govt ID required for archive access; Wi-Fi & laptops allowed.",
+        prep_cues: ["Govt ID & Researcher Credentials", "Own Books & Laptops Allowed", "Free Scholar Reader Membership"],
+        free: true, step_free: true, washroom: true, allow_personal_books: true, has_walking_track: false,
+        badges: ["Modern India Archives", "Free Scholar Pass", "Parking Nearby"]
+      },
+      {
+        id: "rb-amrit-udyan",
+        name: "Amrit Udyan (Rashtrapati Bhavan Gardens)",
+        category: "park",
+        locality: "Rashtrapati Bhavan (110004)",
+        address: "Gate No. 35, North Avenue / Rashtrapati Bhavan, New Delhi 110004",
+        lat: 28.6144, lng: 77.1994,
+        is_seasonal: true,
+        usp_short: "159+ rose varieties, seasonal tulips, Bonsai & Mughal-English gardens",
+        usp_section: "Designed in 1928–29 by Sir Edwin Lutyens & William Mustoe blending Mughal Charbagh water channels with English gardens; 159+ rose varieties, tulips, Bonsai & Herbal/Tactile Gardens.",
+        access_section: "10:00 AM – 6:00 PM (Last entry 5:00–5:15 PM; Closed Mondays). Free entry via online slot booking (visit.rashtrapatibhavan.gov.in) or Gate No. 35 kiosks when open.",
+        rules_section: "Govt Photo ID mandatory; mobile phones & wallets allowed; backpacks, cameras, eatables & outside bottles prohibited.",
+        prep_cues: ["Govt Photo ID Mandatory", "Online Slot / Gate Kiosk", "No Backpacks, Cameras or Outside Bottles", "Phones & Wallets Allowed"],
+        free: true, step_free: true, washroom: true, allow_personal_books: false, has_walking_track: true,
+        badges: ["159+ Rose Varieties", "Seasonal (Feb–Mar)", "Free w/ Slot/ID"]
+      },
+      {
+        id: "dpgs-sunder-nursery",
+        name: "Sunder Nursery Heritage Park",
+        category: "park",
+        locality: "Nizamuddin (110013)",
+        address: "Bharat Scouts and Guides Marg, Nizamuddin, New Delhi 110013",
+        lat: 28.5956, lng: 77.2452,
+        is_seasonal: false,
+        usp_short: "300+ tree species, 80+ bird species & restored Mughal monuments",
+        usp_section: "Delhi's first arboretum & micro-habitat park protecting 300+ tree species, 80+ bird species, 40+ butterfly species, and 16th-century Mughal monuments.",
+        access_section: "7:00 AM – 10:00 PM daily. ₹50 entry ticket for Indian adults (concessions for children/seniors).",
+        rules_section: "Step-free paved paths, washrooms, drinking water, and parking available.",
+        prep_cues: ["₹50 Adult Entry Ticket", "Step-Free Paved Paths", "Washrooms & Water On Site"],
+        free: false, step_free: true, washroom: true, allow_personal_books: true, has_walking_track: true,
+        badges: ["300+ Tree & 80+ Birds", "₹50 Ticket", "Step-Free Access"]
+      },
+      {
+        id: "dpgs-deer-park",
+        name: "A.N. Jha Deer Park (District Park)",
+        category: "park",
+        locality: "Safdarjung Enclave / Hauz Khas (110016)",
+        address: "Safdarjung Enclave / Hauz Khas, New Delhi 110016",
+        lat: 28.5546, lng: 77.1931,
+        is_seasonal: false,
+        usp_short: "Free-roaming spotted deer, peacocks, lake & dense woodland canopy",
+        usp_section: "South Delhi woodland park famous for its spotted deer enclosure, peacocks, duck lake, and shaded walking loops adjoining Hauz Khas.",
+        access_section: "5:00 AM – 8:00 PM daily. Free entry.",
+        rules_section: "Do not feed wildlife; step-free main trails, washrooms, open gym, and parking available.",
+        prep_cues: ["Free Entry", "Do Not Feed Wildlife", "Step-Free Main Trails"],
+        free: true, step_free: true, washroom: true, allow_personal_books: true, has_walking_track: true,
+        badges: ["Spotted Deer & Peacocks", "Free Entry", "Walking Track"]
+      },
+      {
+        id: "dpgs-lodhi-garden",
+        name: "Lodhi Garden",
+        category: "park",
+        locality: "Lodhi Estate (110003)",
+        address: "Lodhi Road, Lodhi Estate, New Delhi 110003",
+        lat: 28.5931, lng: 77.2197,
+        is_seasonal: false,
+        usp_short: "National Bonsai Park, Butterfly Conservatory & 100+ tree species",
+        usp_section: "90-acre heritage parkland around 15th-century Sayyid & Lodi tombs housing a National Bonsai Park, Butterfly Conservatory, herbal garden & 100+ tree species.",
+        access_section: "5:00 AM – 8:00 PM daily. Free entry.",
+        rules_section: "Wide step-free paved tracks, washrooms, drinking water, and perimeter parking.",
+        prep_cues: ["Free Entry", "Wide Step-Free Paths", "Washrooms & Water Available"],
+        free: true, step_free: true, washroom: true, allow_personal_books: true, has_walking_track: true,
+        badges: ["Bonsai & Butterflies", "Free Entry", "Step-Free Paths"]
+      },
+      {
+        id: "dpgs-garden-five-senses",
+        name: "Garden of Five Senses",
+        category: "park",
+        locality: "Saidulajab / Saket (110030)",
+        address: "Saidulajab, Near Saket, New Delhi 110030",
+        lat: 28.5133, lng: 77.1973,
+        is_seasonal: false,
+        usp_short: "20-acre sensory theme gardens, bamboo courts, lily pools & sculptures",
+        usp_section: "Landscaped 20-acre park by Delhi Tourism combining Mughal-style Khas Bagh, bamboo courts, water-lily pools, herb/fragrance zones, and stone sculptures.",
+        access_section: "9:00 AM – 6:00 PM (Winter) / 7:00 PM (Summer). ₹35 Adults, ₹15 Seniors/Kids, Free for Persons with Disabilities.",
+        rules_section: "Some stepped rocky terrain alongside paved zones; washrooms, parking & cafes on site.",
+        prep_cues: ["₹35 Adult / ₹15 Senior-Child Ticket", "Some Stepped Terrain", "Washrooms & Parking On Site"],
+        free: false, step_free: false, washroom: true, allow_personal_books: true, has_walking_track: true,
+        badges: ["Sensory & Herb Gardens", "₹35 / ₹15 Senior", "Parking Nearby"]
+      },
+      {
+        id: "dpgs-buddha-jayanti",
+        name: "Buddha Jayanti Park",
+        category: "park",
+        locality: "Central Ridge (110021)",
+        address: "Vandemataram Marg, Central Ridge, New Delhi 110021",
+        lat: 28.6095, lng: 77.1778,
+        is_seasonal: false,
+        usp_short: "Serene Ridge woodland with Bodhi tree sapling & shaded forest paths",
+        usp_section: "Tranquil 80-acre Central Ridge park landscaped to mark 2,500 years of Buddhism, featuring a sacred Bodhi tree sapling, streams, and dense canopy.",
+        access_section: "6:00 AM – 7:00 PM daily. Free entry.",
+        rules_section: "Best visited during daylight hours; carry drinking water as stalls are limited.",
+        prep_cues: ["Free Entry", "Carry Drinking Water", "Daylight Hours Recommended"],
+        free: true, step_free: true, washroom: true, allow_personal_books: true, has_walking_track: true,
+        badges: ["Central Ridge Canopy", "Free Entry", "Walking Track"]
+      },
+      {
+        id: "osm-kamla-nehru-ridge",
+        name: "Kamla Nehru Ridge (Northern Ridge)",
+        category: "park",
+        locality: "Civil Lines (110007)",
+        address: "Near Chauburja, Vishwavidyalaya Marg, Civil Lines, Delhi 110007",
+        lat: 28.6836, lng: 77.2165,
+        is_seasonal: false,
+        usp_short: "138-acre Northern Ridge forest trails, Mutiny Memorial & bird habitat",
+        usp_section: "Historic 138-acre Northern Aravalli ridge forest with shaded woodland walking paths, Mutiny Memorial, Chauburja Mosque, and vibrant birdlife.",
+        access_section: "5:00 AM – 11:00 AM & 4:30 PM – 7:00 PM daily. Free entry.",
+        rules_section: "Open in morning & evening slots; carry drinking water and stick to marked ridge tracks.",
+        prep_cues: ["Free Entry", "Carry Drinking Water", "Morning & Evening Slots Only", "Stick to Marked Trails"],
+        free: true, step_free: false, washroom: true, allow_personal_books: true, has_walking_track: true,
+        badges: ["Northern Ridge & Heritage", "Free Entry", "Walking Track"]
+      },
+      {
+        id: "eforest-asola-bhatti",
+        name: "Asola Bhatti Wildlife Sanctuary",
+        category: "park",
+        locality: "Tughlakabad / Asola (110044)",
+        address: "Shooting Range Road, Tughlakabad / Asola, South Delhi 110044",
+        lat: 28.4728, lng: 77.2465,
+        is_seasonal: false,
+        usp_short: "6,814-acre Aravalli wildlife sanctuary, Neeli Jheel & cycling trails",
+        usp_section: "Delhi's protected 6,814-acre Southern Aravalli sanctuary featuring Neeli Jheel (blue lake), native thorn forest, migratory birds, nilgai, and cycling/walking trails.",
+        access_section: "Tue – Sun: 7:00 AM – 3:00 PM (Closed Mondays). ₹10 entry ticket (under 5 free); book permit online at abwls.eforest.delhi.gov.in.",
+        rules_section: "Photo ID & advance online slot/ticket recommended; card payment at counter; carry water, hat & sturdy shoes.",
+        prep_cues: ["Photo ID & Online Permit Recommended", "₹10 Entry Ticket (Closed Mon)", "Carry Water, Hat & Sturdy Shoes", "Card Payment at Counter"],
+        free: false, step_free: false, washroom: true, allow_personal_books: false, has_walking_track: true,
+        badges: ["6,814-Acre Sanctuary", "₹10 Entry Ticket", "Neeli Jheel & Birds"]
+      },
+      {
+        id: "osm-aravalli-biodiversity",
+        name: "Aravalli Biodiversity Park",
+        category: "park",
+        locality: "Vasant Vihar (110057)",
+        address: "Poorvi Marg, Vasant Vihar, New Delhi 110057",
+        lat: 28.5562, lng: 77.1524,
+        is_seasonal: false,
+        usp_short: "692-acre restored Aravalli forest with 1,000+ native plants & 200+ birds",
+        usp_section: "Ecological restoration reserve across 692 acres of Northern Aravalli ridge supporting 1,000+ native plant species, 200+ bird species, butterflies & reptiles.",
+        access_section: "6:00 AM – 10:00 AM & 4:00 PM – 6:30 PM. Free entry (guided nature walks available).",
+        rules_section: "Stay on marked nature trails; plastic-free eco-zone; carry your own water bottle.",
+        prep_cues: ["Free Entry", "Carry Water Bottle", "Plastic-Free Eco-Zone", "Stay on Marked Trails"],
+        free: true, step_free: false, washroom: true, allow_personal_books: false, has_walking_track: true,
+        badges: ["200+ Birds & Native Flora", "Free Entry", "Eco Nature Trails"]
+      },
+      {
+        id: "osm-sanjay-van",
+        name: "Sanjay Van Forest & Trails",
+        category: "park",
+        locality: "Vasant Kunj / Mehrauli (110070)",
+        address: "Vasant Kunj / Mehrauli, New Delhi 110070",
+        lat: 28.5342, lng: 77.1765,
+        is_seasonal: false,
+        usp_short: "783-acre Ridge forest with 100+ bird species, nilgai & peacocks",
+        usp_section: "783-acre South-Central Ridge forest favored by birdwatchers and trail walkers for 100+ bird species, nilgai, golden jackals, and peacocks.",
+        access_section: "5:30 AM – 7:30 PM daily. Free entry.",
+        rules_section: "Uneven earthen forest trails; visit before dusk and carry water.",
+        prep_cues: ["Free Entry", "Carry Water", "Uneven Forest Trails", "Visit Before Dusk"],
+        free: true, step_free: false, washroom: true, allow_personal_books: true, has_walking_track: true,
+        badges: ["783-Acre Ridge & Birds", "Free Entry", "Nature Trails"]
+      },
+      {
+        id: "osm-vk-b9-park",
+        name: "DDA Neighbourhood Park – Sector B Pocket 9",
+        category: "park",
+        locality: "Vasant Kunj (110070)",
+        address: "Pocket 9, Sector B, Vasant Kunj, New Delhi 110070",
+        lat: 28.5269, lng: 77.1541,
+        is_seasonal: false,
+        usp_short: "Quiet neighborhood loop with walking track & outdoor gym",
+        usp_section: "Everyday Vasant Kunj neighborhood green space with a paved walking loop, shaded benches, and open-air gym stations.",
+        access_section: "5:30 AM – 9:00 PM daily. Free entry.",
+        rules_section: "Step-free flat loop ideal for morning and evening walks.",
+        prep_cues: ["Free Entry", "Step-Free Flat Loop", "Walking Track & Open Gym"],
+        free: true, step_free: true, washroom: false, allow_personal_books: true, has_walking_track: true,
+        badges: ["Free Entry", "Walking Track", "Open Gym"]
+      },
+      {
+        id: "dpgs-nehru-park",
+        name: "Nehru Park",
+        category: "park",
+        locality: "Chanakyapuri (110021)",
+        address: "Niti Marg, Chanakyapuri, New Delhi 110021",
+        lat: 28.5877, lng: 77.1925,
+        is_seasonal: false,
+        usp_short: "Broad lawns, walking loops & morning cultural/yoga space",
+        usp_section: "80-acre landscaped park in Chanakyapuri with rolling lawns, shaded walking tracks, open gym, and morning cultural concerts.",
+        access_section: "5:00 AM – 9:00 PM daily. Free entry.",
+        rules_section: "Step-free walking paths, washrooms, drinking water, and parking available.",
+        prep_cues: ["Free Entry", "Step-Free Walking Paths", "Washrooms & Water Available"],
+        free: true, step_free: true, washroom: true, allow_personal_books: true, has_walking_track: true,
+        badges: ["Free Entry", "Walking Track", "Parking Nearby"]
+      },
+      {
+        id: "dpgs-janakpuri-district",
+        name: "DDA District Park – Janakpuri",
+        category: "park",
+        locality: "Janakpuri (110058)",
+        address: "Janakpuri, New Delhi 110058",
+        lat: 28.6289, lng: 77.0812,
+        is_seasonal: false,
+        usp_short: "West Delhi district park with walking track, open gym & play zone",
+        usp_section: "Major West Delhi district park featuring paved walking tracks, open gym equipment, children's play zone, and mature shade trees.",
+        access_section: "5:00 AM – 8:30 PM daily. Free entry.",
+        rules_section: "Step-free paved paths, washrooms, drinking water, and parking.",
+        prep_cues: ["Free Entry", "Step-Free Paved Paths", "Washrooms & Water Available"],
+        free: true, step_free: true, washroom: true, allow_personal_books: true, has_walking_track: true,
+        badges: ["Free Entry", "Walking Track", "Open Gym"]
+      },
+      {
+        id: "dpgs-japanese-park",
+        name: "Swarna Jayanti Park (Japanese Park)",
+        category: "park",
+        locality: "Rohini Sector 10 (110085)",
+        address: "Sector 10, Rohini, New Delhi 110085",
+        lat: 28.7165, lng: 77.1154,
+        is_seasonal: false,
+        usp_short: "North-West Delhi park with landscaped zones, walking paths & gym",
+        usp_section: "Expansive Rohini park with landscaped garden pockets, lakes/ponds, walking loops, open gym, and family lawns.",
+        access_section: "5:00 AM – 8:00 PM daily. Free entry.",
+        rules_section: "Step-free paths, washrooms, drinking water, and parking available.",
+        prep_cues: ["Free Entry", "Step-Free Paths", "Washrooms & Water Available"],
+        free: true, step_free: true, washroom: true, allow_personal_books: true, has_walking_track: true,
+        badges: ["Free Entry", "Step-Free Access", "Kids & Gym"]
+      }
+    ];
+
+    const EQUITY_AUDITS = {
+      "tcpl-vasant-kunj": { jurisdiction: "Coforge Foundation", walk_score: 23, entry_score: 24, capacity_score: 17, quality_score: 19, inclusivity_score: 9, data_confidence: "verified_listing", friction_note: "Screen-free sanctuary inside Vasant Square Mall; borrowing deposit waived for eligible students." },
+      "dpl-central-sp-marg": { jurisdiction: "DPL", walk_score: 22, entry_score: 22, capacity_score: 18, quality_score: 15, inclusivity_score: 8, data_confidence: "verified_listing", friction_note: "Historic collections and Braille support; busy transit corridor around Old Delhi Railway Station." },
+      "dpl-sarojini-nagar": { jurisdiction: "DPL", walk_score: 20, entry_score: 20, capacity_score: 14, quality_score: 14, inclusivity_score: 7, data_confidence: "verified_listing", friction_note: "ID recommended for borrowing; lending and reading hours differ slightly." },
+      "dpl-karol-bagh": { jurisdiction: "DPL", walk_score: 20, entry_score: 21, capacity_score: 14, quality_score: 14, inclusivity_score: 7, data_confidence: "verified_listing", friction_note: "Afternoon-focused hours; dense commercial market surroundings." },
+      "dpl-rk-puram": { jurisdiction: "DPL", walk_score: 21, entry_score: 21, capacity_score: 15, quality_score: 15, inclusivity_score: 8, data_confidence: "verified_listing", friction_note: "Step-free ground access with market parking nearby." },
+      "dpl-patel-nagar": { jurisdiction: "DPL", walk_score: 19, entry_score: 21, capacity_score: 14, quality_score: 14, inclusivity_score: 7, data_confidence: "verified_listing", friction_note: "Useful West Delhi zonal reading room; check membership rules for borrowing." },
+      "csl-shastri-bhavan": { jurisdiction: "Govt. of India", walk_score: 21, entry_score: 19, capacity_score: 15, quality_score: 17, inclusivity_score: 8, data_confidence: "verified_listing", friction_note: "Original Govt Photo ID and cloakroom bag deposit required; closed Sundays." },
+      "sahitya-akademi-rabindra-bhavan": { jurisdiction: "Sahitya Akademi", walk_score: 22, entry_score: 18, capacity_score: 15, quality_score: 18, inclusivity_score: 8, data_confidence: "verified_listing", friction_note: "Delhi/NCR address proof and deposit/pass required; strict no-bag and quiet rules." },
+      "cult-british-council-kg-marg": { jurisdiction: "British Council", walk_score: 22, entry_score: 14, capacity_score: 15, quality_score: 19, inclusivity_score: 9, data_confidence: "verified_listing", friction_note: "Paid membership or prior visitor booking required; strong study comfort and digital access." },
+      "cult-american-center-kg-marg": { jurisdiction: "U.S. Embassy", walk_score: 22, entry_score: 18, capacity_score: 14, quality_score: 18, inclusivity_score: 8, data_confidence: "verified_listing", friction_note: "Diplomatic security screening; phones, laptops, and bags are not permitted inside." },
+      "cult-max-mueller-kg-marg": { jurisdiction: "Goethe-Institut", walk_score: 22, entry_score: 20, capacity_score: 15, quality_score: 18, inclusivity_score: 8, data_confidence: "verified_listing", friction_note: "Free reading entry with Govt ID; personal books and laptops allowed." },
+      "inst-pmml-teen-murti": { jurisdiction: "PMML", walk_score: 19, entry_score: 18, capacity_score: 15, quality_score: 18, inclusivity_score: 8, data_confidence: "verified_listing", friction_note: "Scholar/researcher credentials needed for archive access; spacious grounds." },
+      "rb-amrit-udyan": { jurisdiction: "Rashtrapati Bhavan", walk_score: 18, entry_score: 16, capacity_score: 14, quality_score: 19, inclusivity_score: 9, data_confidence: "verified_listing", friction_note: "Seasonal windows only; advance slot booking, ID checks, and bag restrictions apply." },
+      "dpgs-sunder-nursery": { jurisdiction: "DPGS / Aga Khan Trust", walk_score: 20, entry_score: 19, capacity_score: 17, quality_score: 19, inclusivity_score: 9, data_confidence: "verified_listing", friction_note: "Paid adult ticket (₹50), but high biodiversity, heritage restoration, and accessibility." },
+      "dpgs-deer-park": { jurisdiction: "DDA / DPGS", walk_score: 21, entry_score: 25, capacity_score: 18, quality_score: 16, inclusivity_score: 8, data_confidence: "verified_listing", friction_note: "Free entry and wide shaded trails; peripheral gates close after dusk." },
+      "dpgs-lodhi-garden": { jurisdiction: "DPGS", walk_score: 23, entry_score: 25, capacity_score: 18, quality_score: 18, inclusivity_score: 9, data_confidence: "verified_listing", friction_note: "Central walkable access, free entry, and broad paved loops; peak mornings are lively." },
+      "dpgs-garden-five-senses": { jurisdiction: "Delhi Tourism", walk_score: 17, entry_score: 19, capacity_score: 15, quality_score: 16, inclusivity_score: 7, data_confidence: "verified_listing", friction_note: "Nominal ticketed entry; some stepped rocky terrain alongside paved zones." },
+      "dpgs-buddha-jayanti": { jurisdiction: "DPGS", walk_score: 17, entry_score: 24, capacity_score: 16, quality_score: 17, inclusivity_score: 7, data_confidence: "verified_listing", friction_note: "Quiet Ridge canopy; carry drinking water as stalls are limited." },
+      "osm-kamla-nehru-ridge": { jurisdiction: "Ridge / Civic", walk_score: 17, entry_score: 22, capacity_score: 14, quality_score: 15, inclusivity_score: 6, data_confidence: "partial_zone_proxy", friction_note: "Split morning/evening windows; carry water and stay on marked forest tracks." },
+      "eforest-asola-bhatti": { jurisdiction: "Delhi Forest Dept.", walk_score: 12, entry_score: 19, capacity_score: 16, quality_score: 17, inclusivity_score: 6, data_confidence: "verified_listing", friction_note: "Expansive sanctuary and Neeli Jheel; farther transit approach and early 3:00 PM close." },
+      "osm-aravalli-biodiversity": { jurisdiction: "Forest / Eco Reserve", walk_score: 16, entry_score: 23, capacity_score: 15, quality_score: 17, inclusivity_score: 6, data_confidence: "partial_zone_proxy", friction_note: "Rich native ecology; split hours and plastic-free trail rules." },
+      "osm-sanjay-van": { jurisdiction: "DDA / Forest", walk_score: 16, entry_score: 24, capacity_score: 15, quality_score: 15, inclusivity_score: 6, data_confidence: "partial_zone_proxy", friction_note: "Uneven earthen trails and wildlife; best visited in daylight before dusk." },
+      "osm-vk-b9-park": { jurisdiction: "DDA", walk_score: 20, entry_score: 25, capacity_score: 13, quality_score: 13, inclusivity_score: 5, data_confidence: "partial_zone_proxy", friction_note: "Convenient flat neighborhood loop; lacks on-site washroom and drinking water." },
+      "dpgs-nehru-park": { jurisdiction: "NDMC / DPGS", walk_score: 22, entry_score: 25, capacity_score: 17, quality_score: 17, inclusivity_score: 8, data_confidence: "verified_listing", friction_note: "Broad lawns and shaded walking tracks in Chanakyapuri." },
+      "dpgs-janakpuri-district": { jurisdiction: "DDA / DPGS", walk_score: 19, entry_score: 25, capacity_score: 16, quality_score: 15, inclusivity_score: 8, data_confidence: "verified_listing", friction_note: "Important West Delhi district green space with walking loops and open gym." },
+      "dpgs-japanese-park": { jurisdiction: "DDA / DPGS", walk_score: 19, entry_score: 25, capacity_score: 16, quality_score: 16, inclusivity_score: 8, data_confidence: "verified_listing", friction_note: "Large Rohini park with ponds, paths, and neighborhood reach." }
+    };
+
+    const GLOBAL_CITIES = [
+      { city: "Delhi", tier: "Megacity peer", isBenchmark: false, parkPerCap: "Low–mid usable core (~5.5 m² built-up; higher with Ridge/forests)", parkArea: "Low–moderate (sharp ward split: South vs. North-East)", libraryNote: "Patchwork DPL + institutional hubs; thin ward-level free seating", qualityNote: "Reserved forests inflate raw totals vs. walkable local parks.", boundary_scope: "NCT (built-up vs. Ridge)", data_confidence: "proxy_or_derived", as_of_year: 2025 },
+      { city: "Tokyo", tier: "Megacity peer", isBenchmark: false, parkPerCap: "Moderate (dense ward parks + river corridors)", parkArea: "Moderate (compact 23-ward footprint)", libraryNote: "High branch & digital reach via ward-run municipal systems", qualityNote: "High upkeep and transit walkability; compact pocket parks.", boundary_scope: "23 Special Wards", data_confidence: "proxy_or_derived", as_of_year: 2025 },
+      { city: "Mumbai", tier: "Megacity peer", isBenchmark: false, parkPerCap: "Very low (island/coastal land squeeze)", parkArea: "Low (constrained by terrain & density)", libraryNote: "Mixed municipal/civic/private reading rooms; high crowding", qualityNote: "Extreme density penalizes both per-capita and area share.", boundary_scope: "MCGM City-Proper", data_confidence: "proxy_or_derived", as_of_year: 2025 },
+      { city: "Cairo", tier: "Megacity peer", isBenchmark: false, parkPerCap: "Very low (arid climate & historic fabric)", parkArea: "Low", libraryNote: "Sparse public-branch density relative to population", qualityNote: "Heat, dust, and informal edges limit usable quiet-park hours.", boundary_scope: "Cairo Governorate", data_confidence: "proxy_or_derived", as_of_year: 2025 },
+      { city: "London", tier: "Institutional benchmark", isBenchmark: true, parkPerCap: "High for a global capital (borough parks & commons)", parkArea: "High (includes commons & green-belt edges)", libraryNote: "Dense borough library networks + strong digital lending", qualityNote: "Budget cuts trimmed some hours despite strong baseline reach.", boundary_scope: "Greater London", data_confidence: "verified_municipal", as_of_year: 2025 },
+      { city: "New York", tier: "Institutional benchmark", isBenchmark: true, parkPerCap: "Moderate–high (borough-dependent)", parkArea: "Moderate–high", libraryNote: "Three-system public network (NYPL, BPL, QPL) with broad reach", qualityNote: "Safety, maintenance, and hours vary noticeably by neighborhood.", boundary_scope: "5 Boroughs (NYC)", data_confidence: "verified_municipal", as_of_year: 2025 },
+      { city: "Singapore", tier: "Institutional benchmark", isBenchmark: true, parkPerCap: "High (integrated 'City in Nature' corridors)", parkArea: "High (park connectors & sky-rise greenery)", libraryNote: "High-density NLB branches, strong hours & digital integration", qualityNote: "Planned land-use integration offsets high residential density.", boundary_scope: "City-State", data_confidence: "verified_municipal", as_of_year: 2025 }
+    ];
+
+    const CONFIDENCE_LABELS = {
+      verified_listing: "Verified listing",
+      partial_zone_proxy: "Zone proxy (partial data)",
+      verified_municipal: "Verified municipal",
+      proxy_or_derived: "Proxy / derived"
+    };
+
+    const BOOK_SVG = `<svg class="card-motif" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <line x1="6" y1="26" x2="58" y2="26"/>
+      <rect x="11" y="10" width="7" height="16" rx="1"/>
+      <rect x="20" y="12" width="6" height="14" rx="1"/>
+      <rect x="28" y="9" width="8" height="17" rx="1"/>
+      <path d="M39 11l5 15h6l-5-15h-6z"/>
+      <line x1="6" y1="52" x2="58" y2="52"/>
+      <rect x="12" y="35" width="8" height="17" rx="1"/>
+      <rect x="22" y="37" width="6" height="15" rx="1"/>
+      <rect x="31" y="34" width="7" height="18" rx="1"/>
+      <rect x="41" y="38" width="9" height="14" rx="1"/>
+    </svg>`;
+
+    const FLOWER_SVG = `<svg class="card-motif" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M22 56V34" />
+      <path d="M22 45c-5-4-9-3-10 0 4 2 7 2 10 0z" />
+      <circle cx="22" cy="26" r="4" />
+      <circle cx="22" cy="18" r="4" />
+      <circle cx="29" cy="23" r="4" />
+      <circle cx="27" cy="31" r="4" />
+      <circle cx="17" cy="31" r="4" />
+      <circle cx="15" cy="23" r="4" />
+      <path d="M44 56V40" />
+      <circle cx="44" cy="34" r="3" />
+      <circle cx="44" cy="28" r="3" />
+      <circle cx="50" cy="32" r="3" />
+      <circle cx="48" cy="39" r="3" />
+      <circle cx="40" cy="39" r="3" />
+      <circle cx="38" cy="32" r="3" />
+    </svg>`;
+
+    let activeCategory = "all";
+    let activeFilters = new Set();
+    let savedIds = new Set(JSON.parse(localStorage.getItem("qc_saved_ids") || "[]"));
+    let currentModalVenueId = null;
+
+    const visitCount = (parseInt(localStorage.getItem("qc_visit_count") || "0", 10) || 0) + 1;
+    localStorage.setItem("qc_visit_count", String(visitCount));
+    document.getElementById("quietVisitCount").textContent =
+      `v0.6.15 · Local browser visits: ${visitCount}`;
+
+    function computeEquityScore(audit) {
+      if (!audit) return null;
+      const total =
+        (audit.walk_score ?? 0) +
+        (audit.entry_score ?? 0) +
+        (audit.capacity_score ?? 0) +
+        (audit.quality_score ?? 0) +
+        (audit.inclusivity_score ?? 0);
+
+      if (total >= 80) return { total, status: "Meets Benchmark", tone: "sage" };
+      if (total >= 55) return { total, status: "Partial", tone: "amber" };
+      return { total, status: "Equity Gap", tone: "slate" };
+    }
+
+    function renderModalScorecard(venueId) {
+      const mount = document.getElementById("modalScorecardMount");
+      const audit = EQUITY_AUDITS[venueId];
+      if (!audit) {
+        mount.innerHTML = "";
+        return;
+      }
+
+      const score = computeEquityScore(audit);
+      const rows = [
+        { label: "Walkable Access", val: audit.walk_score, max: 25 },
+        { label: "Free & Barrier-Free Entry", val: audit.entry_score, max: 25 },
+        { label: "Local Capacity & Reach", val: audit.capacity_score, max: 20 },
+        { label: "Quiet & Usability Quality", val: audit.quality_score, max: 20 },
+        { label: "Inclusivity & Basic Amenities", val: audit.inclusivity_score, max: 10 }
+      ];
+
+      const barsHtml = rows.map((r) => `
+        <div class="qc-metric">
+          <div class="qc-metric-head">
+            <span>${r.label}</span>
+            <span>${r.val}/${r.max}</span>
+          </div>
+          <div class="qc-track">
+            <div class="qc-fill qc-fill-${score.tone}" style="width:${(r.val / r.max) * 100}%"></div>
+          </div>
+        </div>
+      `).join("");
+
+      mount.innerHTML = `
+        <details class="qc-audit-card">
+          <summary class="qc-audit-summary">
+            <span class="qc-summary-left">
+              <span class="qc-chevron">&#9654;</span>
+              <span>Equity &amp; Standards Check</span>
+            </span>
+            <span class="qc-audit-pill qc-tone-${score.tone}">${score.total}/100 &middot; ${score.status}</span>
+          </summary>
+          <div class="qc-audit-body">
+            ${barsHtml}
+            <div class="qc-audit-meta">
+              <div>${audit.friction_note}</div>
+              <div class="qc-meta-row">
+                <span class="qc-confidence">${audit.jurisdiction} &middot; ${CONFIDENCE_LABELS[audit.data_confidence] ?? "Unverified"}</span>
+                <button type="button" class="qc-link-btn" id="openStandardsInline">How this is scored &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      `;
+
+      const inlineBtn = document.getElementById("openStandardsInline");
+      if (inlineBtn) {
+        inlineBtn.addEventListener("click", () => openStandardsModal());
+      }
+    }
+
+    function renderGlobalCities() {
+      const mount = document.getElementById("globalCitiesMount");
+      mount.innerHTML = GLOBAL_CITIES.map((c) => {
+        const confClass = c.data_confidence === "verified_municipal" ? "conf-verified" : "conf-proxy";
+        return `
+          <article class="city-card">
+            <div class="city-card-head">
+              <span class="city-name">${c.city}</span>
+              <span class="tier-badge ${c.isBenchmark ? "benchmark" : ""}">${c.tier}</span>
+            </div>
+            <div class="city-grid">
+              <div><strong>Parks (per cap):</strong> ${c.parkPerCap}</div>
+              <div><strong>Parks (area %):</strong> ${c.parkArea}</div>
+              <div><strong>Libraries:</strong> ${c.libraryNote}</div>
+              <div><strong>Quality note:</strong> ${c.qualityNote}</div>
+            </div>
+            <div class="disclosure-row">
+              <span class="disc-badge">Boundary: ${c.boundary_scope}</span>
+              <span class="disc-badge ${confClass}">${CONFIDENCE_LABELS[c.data_confidence] || c.data_confidence}</span>
+              <span class="disc-badge">As of ${c.as_of_year}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function saveBookmarks() {
+      localStorage.setItem("qc_saved_ids", JSON.stringify([...savedIds]));
+    }
+
+    function getFilteredVenues() {
+      return VENUES.filter((v) => {
+        if (activeCategory !== "all" && v.category !== activeCategory) return false;
+        if (activeFilters.has("free") && !v.free) return false;
+        if (activeFilters.has("stepfree") && !v.step_free) return false;
+        if (activeFilters.has("washroom") && !v.washroom) return false;
+        if (activeFilters.has("ownbooks") && !v.allow_personal_books) return false;
+        if (activeFilters.has("walking") && !v.has_walking_track) return false;
+        if (activeFilters.has("seasonal") && !v.is_seasonal) return false;
+        if (activeFilters.has("saved") && !savedIds.has(v.id)) return false;
+        return true;
+      });
+    }
+
+    function render() {
+      const list = getFilteredVenues();
+      document.getElementById("venueCount").textContent =
+        `${list.length} ${list.length === 1 ? "place" : "places"}`;
+
+      const listEl = document.getElementById("listView");
+      if (list.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">No venues match the active filters. Tap <strong>Reset</strong> to view all 26 places.</div>`;
+      } else {
+        listEl.innerHTML = list.map((v) => {
+          const isSaved = savedIds.has(v.id);
+          return `
+            <article class="venue-card ${v.category}">
+              ${v.category === "library" ? BOOK_SVG : FLOWER_SVG}
+              <div class="card-top">
+                <span class="cat-tag">${v.category === "library" ? "Library" : "Park & Garden"}</span>
+                <span class="locality-text">${v.locality}</span>
+              </div>
+              <h2 class="venue-title">${v.name}</h2>
+              <p class="venue-usp">${v.usp_short}</p>
+              <div class="badges-row">
+                ${v.badges.map((b) => `<span class="badge">${b}</span>`).join("")}
+              </div>
+              <div class="card-actions">
+                <button class="btn-save ${isSaved ? "saved" : ""}" data-save="${v.id}" type="button">
+                  ${isSaved ? "Saved ✓" : "Save"}
+                </button>
+                <button class="btn-details" data-open="${v.id}" type="button">View Details</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      renderMapPins(list);
+    }
+
+    function renderMapPins(list) {
+      const container = document.getElementById("mapPinsContainer");
+      const minLat = 28.46, maxLat = 28.73;
+      const minLng = 77.06, maxLng = 77.27;
+      container.innerHTML = list.map((v, idx) => {
+        const x = Math.min(92, Math.max(8, ((v.lng - minLng) / (maxLng - minLng)) * 100));
+        const y = Math.min(92, Math.max(8, (1 - (v.lat - minLat) / (maxLat - minLat)) * 100));
+        return `<button class="map-pin ${v.category}" style="left:${x}%;top:${y}%;" data-open="${v.id}" title="${v.name}" type="button">${idx + 1}</button>`;
+      }).join("");
+    }
+
+    function openDetailModal(id) {
+      const v = VENUES.find((item) => item.id === id);
+      if (!v) return;
+      currentModalVenueId = id;
+
+      const tag = document.getElementById("modalCatTag");
+      tag.textContent = v.category === "library" ? "Library" : "Park & Garden";
+      tag.style.background = v.category === "library" ? "var(--amber-light)" : "var(--sage-light)";
+      tag.style.color = v.category === "library" ? "var(--amber)" : "var(--sage)";
+
+      document.getElementById("modalTitle").textContent = v.name;
+      document.getElementById("modalPrepCues").innerHTML = v.prep_cues
+        .map((cue) => `<span class="prep-cue">${cue}</span>`)
+        .join("");
+
+      renderModalScorecard(v.id);
+
+      document.getElementById("modalUsp").textContent = v.usp_section;
+      document.getElementById("modalAccess").textContent = v.access_section;
+      document.getElementById("modalRules").textContent = v.rules_section;
+      document.getElementById("modalAddress").textContent = v.address;
+
+      const saveBtn = document.getElementById("modalSaveBtn");
+      const isSaved = savedIds.has(v.id);
+      saveBtn.textContent = isSaved ? "Saved ✓" : "Save";
+      saveBtn.classList.toggle("saved", isSaved);
+
+      const mapsQuery = encodeURIComponent(`${v.name}, ${v.address}`);
+      document.getElementById("modalMapsLink").href = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+
+      const backdrop = document.getElementById("detailModal");
+      const card = document.getElementById("detailModalCard");
+      backdrop.classList.add("open");
+      card.scrollTop = 0;
+    }
+
+    function openStandardsModal() {
+      const backdrop = document.getElementById("standardsModal");
+      const card = document.getElementById("standardsModalCard");
+      backdrop.classList.add("open");
+      card.scrollTop = 0;
+    }
+
+    function openGlobalModal() {
+      const backdrop = document.getElementById("globalModal");
+      const card = document.getElementById("globalModalCard");
+      backdrop.classList.add("open");
+      card.scrollTop = 0;
+    }
+
+    function closeModals() {
+      document.getElementById("detailModal").classList.remove("open");
+      document.getElementById("sourcesModal").classList.remove("open");
+      document.getElementById("standardsModal").classList.remove("open");
+      document.getElementById("globalModal").classList.remove("open");
+      currentModalVenueId = null;
+    }
+
+    document.addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-open]");
+      if (openBtn) {
+        openDetailModal(openBtn.getAttribute("data-open"));
+        return;
+      }
+
+      const saveBtn = e.target.closest("[data-save]");
+      if (saveBtn) {
+        const id = saveBtn.getAttribute("data-save");
+        if (savedIds.has(id)) savedIds.delete(id);
+        else savedIds.add(id);
+        saveBookmarks();
+        render();
+        return;
+      }
+
+      const catBtn = e.target.closest(".cat-pill");
+      if (catBtn) {
+        activeCategory = catBtn.getAttribute("data-cat");
+        document.querySelectorAll(".cat-pill").forEach((b) => b.classList.toggle("active", b === catBtn));
+        render();
+        return;
+      }
+
+      const filterBtn = e.target.closest(".filter-pill[data-filter]");
+      if (filterBtn) {
+        const key = filterBtn.getAttribute("data-filter");
+        if (activeFilters.has(key)) activeFilters.delete(key);
+        else activeFilters.add(key);
+        filterBtn.classList.toggle("active", activeFilters.has(key));
+        render();
+      }
+    });
+
+    document.getElementById("btnResetFilters").addEventListener("click", () => {
+      activeCategory = "all";
+      activeFilters.clear();
+      document.querySelectorAll(".cat-pill").forEach((b) => b.classList.toggle("active", b.getAttribute("data-cat") === "all"));
+      document.querySelectorAll(".filter-pill").forEach((b) => b.classList.remove("active"));
+      render();
+    });
+
+    const btnList = document.getElementById("btnList");
+    const btnMap = document.getElementById("btnMap");
+    const btnSources = document.getElementById("btnSources");
+    const btnGlobalContext = document.getElementById("btnGlobalContext");
+
+    btnList.addEventListener("click", () => {
+      btnList.classList.add("active");
+      btnMap.classList.remove("active");
+      document.getElementById("listView").style.display = "flex";
+      document.getElementById("mapView").style.display = "none";
+    });
+
+    btnMap.addEventListener("click", () => {
+      btnMap.classList.add("active");
+      btnList.classList.remove("active");
+      document.getElementById("listView").style.display = "none";
+      document.getElementById("mapView").style.display = "block";
+    });
+
+    btnSources.addEventListener("click", () => {
+      const backdrop = document.getElementById("sourcesModal");
+      const card = document.getElementById("sourcesModalCard");
+      backdrop.classList.add("open");
+      card.scrollTop = 0;
+    });
+
+    btnGlobalContext.addEventListener("click", () => openGlobalModal());
+    document.getElementById("openStandardsFooter").addEventListener("click", () => openStandardsModal());
+
+    document.getElementById("modalSaveBtn").addEventListener("click", () => {
+      if (!currentModalVenueId) return;
+      if (savedIds.has(currentModalVenueId)) savedIds.delete(currentModalVenueId);
+      else savedIds.add(currentModalVenueId);
+      saveBookmarks();
+      render();
+      openDetailModal(currentModalVenueId);
+    });
+
+    document.getElementById("modalCloseX").addEventListener("click", closeModals);
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModals);
+    document.getElementById("sourcesCloseX").addEventListener("click", closeModals);
+    document.getElementById("sourcesCloseBtn").addEventListener("click", closeModals);
+    document.getElementById("standardsCloseX").addEventListener("click", closeModals);
+    document.getElementById("standardsCloseBtn").addEventListener("click", closeModals);
+    document.getElementById("globalCloseX").addEventListener("click", closeModals);
+    document.getElementById("globalCloseBtn").addEventListener("click", closeModals);
+
+    ["detailModal", "sourcesModal", "standardsModal", "globalModal"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) closeModals();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModals();
+    });
+
+    (function runEntranceNudge() {
+      const strip = document.getElementById("filterStrip");
+      if (!strip) return;
+      let cancelled = false;
+      const cancelNudge = () => { cancelled = true; };
+      strip.addEventListener("touchstart", cancelNudge, { once: true, passive: true });
+      strip.addEventListener("wheel", cancelNudge, { once: true, passive: true });
+      strip.addEventListener("pointerdown", cancelNudge, { once: true, passive: true });
+
+      setTimeout(() => {
+        if (cancelled || strip.scrollLeft > 0) return;
+        strip.scrollTo({ left: 64, behavior: "smooth" });
+        setTimeout(() => {
+          if (!cancelled) {
+            strip.scrollTo({ left: 0, behavior: "smooth" });
+          }
+        }, 650);
+      }, 650);
+    })();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    renderGlobalCities();
+    render();
+  </script>
+</body>
+</html>
